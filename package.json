@@ -1,0 +1,14 @@
+{
+  "name": "multi-tab-electron",
+  "version": "1.0.0",
+  "description": "Aplicativo Electron com gerenciamento de abas independentes.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.0"
+  }
+}
