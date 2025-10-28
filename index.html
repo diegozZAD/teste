@@ -3,69 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página Simples</title>
-    <!-- Adicionando um pouco de estilo para ficar mais agradável -->
+    <title>Gerenciador de Abas</title>
     <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #f0f2f5;
             margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #f2f4ff, #dfe3f4);
+            color: #1f2a44;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-weight: 600;
             text-align: center;
         }
-        .container {
-            padding: 40px;
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        .form-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(31, 42, 68, 0.15);
+            margin-bottom: 24px;
         }
-        h1 {
-            color: #333;
+
+        .form-card form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            align-items: end;
         }
-        p {
-            color: #666;
-            font-size: 18px;
-            min-height: 25px; /* Garante que o layout não "pule" */
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
-        button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
+
+        input[type="text"],
+        input[type="url"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(31, 42, 68, 0.15);
             font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
+            transition: border-color 0.2s ease;
         }
+
+        input[type="text"]:focus,
+        input[type="url"]:focus {
+            outline: none;
+            border-color: #556ff6;
+            box-shadow: 0 0 0 3px rgba(85, 111, 246, 0.2);
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #556ff6, #3643c9);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
         button:hover {
-            background-color: #0056b3;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(85, 111, 246, 0.3);
+        }
+
+        .tab-wrapper {
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(31, 42, 68, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+            background: rgba(86, 105, 185, 0.1);
+            border-bottom: 1px solid rgba(86, 105, 185, 0.2);
+        }
+
+        .tab-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(86, 105, 185, 0.18);
+            color: #1f2a44;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #556ff6, #3643c9);
+            color: white;
+            box-shadow: 0 12px 22px rgba(85, 111, 246, 0.35);
+        }
+
+        .tab-button:not(.active):hover {
+            background: rgba(86, 105, 185, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .tab-button span {
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .close-button {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.5);
+            color: #1f2a44;
+            font-size: 14px;
+            line-height: 18px;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .close-button:hover {
+            background: rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+
+        .tab-content {
+            flex: 1;
+            position: relative;
+            min-height: 400px;
+        }
+
+        webview {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none;
+        }
+
+        webview.active {
+            display: block;
+        }
+
+        .empty-state {
+            margin: auto;
+            padding: 40px;
+            text-align: center;
+            color: rgba(31, 42, 68, 0.6);
+            font-size: 18px;
         }
     </style>
 </head>
 <body>
-
-    <div class="container">
-        <h1>Interação com JavaScript!</h1>
-        <!-- Este parágrafo terá seu texto alterado pelo JavaScript -->
-        <p id="mensagem"></p>
-        <!-- Este botão irá acionar a função JavaScript -->
-        <button onclick="mostrarMensagem()">Clique em Mim!</button>
+    <div class="app">
+        <h1>Gerenciador de Abas Independentes</h1>
+        <div class="form-card">
+            <form id="tab-form">
+                <div>
+                    <label for="tab-name">Nome da aba</label>
+                    <input type="text" id="tab-name" placeholder="Ex: Cliente 1" required>
+                </div>
+                <div>
+                    <label for="tab-url">Endereço (URL)</label>
+                    <input type="url" id="tab-url" placeholder="https://example.com" required>
+                </div>
+                <button type="submit">Adicionar aba</button>
+            </form>
+        </div>
+        <div class="tab-wrapper">
+            <div class="tab-bar" id="tab-bar"></div>
+            <div class="tab-content" id="tab-content">
+                <div class="empty-state" id="empty-state">
+                    Nenhuma aba criada ainda. Preencha o formulário acima para adicionar a primeira!
+                </div>
+            </div>
+        </div>
     </div>
-
-    <!-- Aqui começa a mágica do JavaScript -->
-    <script>
-        // Esta função é chamada quando o botão é clicado
-        function mostrarMensagem() {
-            // Pega o elemento parágrafo pelo seu ID "mensagem"
-            const paragrafo = document.getElementById('mensagem');
-            
-            // Altera o conteúdo de texto do parágrafo
-            paragrafo.textContent = 'Olá! Você acabou de usar JavaScript!';
-        }
-    </script>
-
+    <script src="renderer.js"></script>
 </body>
 </html>
