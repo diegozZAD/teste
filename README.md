@@ -16,7 +16,9 @@ Este projeto cria uma janela do Electron na qual você pode cadastrar quantas ab
    git clone https://github.com/seu-usuario/seu-repo.git
    cd seu-repo
    ```
-   > Também é possível clicar em **Code → Download ZIP** no GitHub, extrair os arquivos e abrir a pasta em seguida.
+   > Para baixar um arquivo `.zip` diretamente pelo GitHub, clique em **Code → Download ZIP**, extraia o conteúdo (por exemplo,
+   > com "Extrair tudo" no Windows ou `unzip <arquivo>.zip` no macOS/Linux) e abra a pasta extraída no terminal/Editor antes
+   > de seguir para o próximo passo.
 
 2. Instale as dependências:
    ```bash
